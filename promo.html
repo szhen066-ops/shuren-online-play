@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>树人 Online · 午夜巡航线稿宣传管线（隔离实验）</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body { width: 100%; height: 100%; overflow: hidden; background: #050914; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; }
+      #promo-canvas { width: 100%; height: 100%; display: block; }
+      #promo-overlay {
+        position: fixed; left: 42px; bottom: 36px; color: #dbeafe;
+        pointer-events: none; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
+      }
+      #promo-title { font-size: 26px; font-weight: 700; letter-spacing: 0.16em; color: #e0f2fe; }
+      #promo-sub { margin-top: 8px; font-size: 15px; letter-spacing: 0.08em; color: #7dd3fc; opacity: 0.92; }
+      #promo-meta {
+        position: fixed; right: 42px; bottom: 36px; color: #93c5fd;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px;
+        background: rgba(6, 12, 28, 0.68); border: 1px solid rgba(99, 179, 255, 0.35);
+        padding: 8px 14px; border-radius: 8px; pointer-events: none;
+      }
+      #promo-card {
+        position: fixed; inset: 0; display: flex; flex-direction: column;
+        align-items: center; justify-content: center; text-align: center;
+        pointer-events: none; opacity: 0;
+        background: radial-gradient(circle at center, rgba(5, 11, 26, 0.56) 0%, rgba(5, 11, 26, 0.22) 65%, rgba(5, 11, 26, 0.0) 100%);
+      }
+      #promo-card-kicker {
+        font-size: 16px; letter-spacing: 0.36em; color: #38bdf8; font-weight: 600;
+        text-transform: uppercase; margin-bottom: 14px;
+      }
+      #promo-card-main {
+        font-size: 62px; font-weight: 800; letter-spacing: 0.18em; color: #f0f9ff;
+        text-shadow: 0 4px 28px rgba(56, 189, 248, 0.45), 0 2px 12px rgba(0, 0, 0, 0.9);
+      }
+      #promo-card-sub {
+        margin-top: 18px; font-size: 22px; letter-spacing: 0.16em; color: #bae6fd;
+        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+      }
+      #promo-card-line {
+        width: 140px; height: 2px; margin: 20px auto 0;
+        background: linear-gradient(90deg, transparent, #38bdf8, transparent);
+      }
+    </style>
+    <script type="module" crossorigin src="./assets/promo-BJH-yg4W.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
+    <link rel="modulepreload" crossorigin href="./assets/three-BqEWHIDW.js">
+    <link rel="modulepreload" crossorigin href="./assets/GLTFLoader-DpTPRScn.js">
+  </head>
+  <body>
+    <canvas id="promo-canvas"></canvas>
+    <div id="promo-card">
+      <div id="promo-card-kicker">SHUREN ONLINE · 120 BPM</div>
+      <div id="promo-card-main">树人 ONLINE</div>
+      <div id="promo-card-sub">浙江树人学院 · 绍兴杨汛桥校区</div>
+      <div id="promo-card-line"></div>
+    </div>
+    <div id="promo-overlay">
+      <div id="promo-title">树人 ONLINE · MIDNIGHT CRUISE</div>
+      <div id="promo-sub">浙江树人学院绍兴杨汛桥校区 · 午夜线稿巡航</div>
+    </div>
+    <div id="promo-meta">t=0.00 | FOV=45.0° | BEAT 0.0</div>
+  </body>
+</html>

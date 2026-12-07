@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>树人 Online — 浙江树人学院绍兴校区 3D 探索</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232563eb'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-size='22' fill='white'%3E树%3C/text%3E%3C/svg%3E" />
+    <style>
+      html, body { margin: 0; background: #e7f1fa; }
+      #loading-screen, #loading-screen * { box-sizing: border-box; }
+      #loading-screen {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(160deg, #e7f1fa 0%, #d4e6f4 48%, #dceadd 100%);
+        font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif;
+        color: #0f172a;
+        transition: opacity 0.32s ease, visibility 0.32s ease;
+      }
+      #loading-screen.hidden {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+      .loading-card {
+        width: min(400px, calc(100vw - 36px));
+        padding: 26px 26px 22px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.92);
+        border: 1px solid rgba(148, 163, 184, 0.32);
+        box-shadow: 0 18px 46px rgba(15, 23, 42, 0.12);
+        text-align: center;
+      }
+      .loading-badge {
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 3px 10px;
+        border-radius: 999px;
+        background: #dbeafe;
+        color: #1d4ed8;
+        margin-bottom: 10px;
+      }
+      .loading-title {
+        font-size: 22px;
+        font-weight: 800;
+        letter-spacing: 0.4px;
+        margin: 0;
+      }
+      .loading-sub {
+        font-size: 12px;
+        color: #475569;
+        margin: 6px 0 18px;
+        line-height: 1.5;
+      }
+      .loading-bar-track {
+        width: 100%;
+        height: 8px;
+        border-radius: 999px;
+        background: #e2e8f0;
+        overflow: hidden;
+      }
+      .loading-bar-fill {
+        width: 0%;
+        height: 100%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #2563eb, #10b981);
+        transition: width 0.18s ease-out;
+      }
+      /* Download phase is indeterminate; the same bar becomes the 13-step bar. */
+      #loading-progress[aria-valuenow="0"] .loading-bar-fill {
+        width: 28%;
+        animation: loading-download 1.5s ease-in-out infinite alternate;
+      }
+      @keyframes loading-download { to { transform: translateX(250%); } }
+      @media (prefers-reduced-motion: reduce) {
+        #loading-progress[aria-valuenow="0"] .loading-bar-fill { animation: none; }
+      }
+      .loading-meta {
+        margin-top: 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 12px;
+        color: #475569;
+      }
+      .loading-percent {
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        color: #1d4ed8;
+      }
+      .loading-error {
+        display: none;
+        margin-top: 16px;
+        padding: 12px;
+        border-radius: 10px;
+        background: #fef2f2;
+        border: 1px solid #fecaca;
+        color: #991b1b;
+        font-size: 12px;
+        text-align: left;
+        line-height: 1.5;
+      }
+      .loading-error.show {
+        display: block;
+      }
+      .loading-retry-btn {
+        margin-top: 10px;
+        width: 100%;
+        padding: 9px 14px;
+        border: none;
+        border-radius: 9px;
+        background: #2563eb;
+        color: #fff;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .loading-retry-btn:hover {
+        background: #1d4ed8;
+      }
+      #resource-progress { position: fixed; z-index: 1100; left: 12px; bottom: 100px; max-width: min(360px, calc(100vw - 24px)); padding: 9px 12px; border-radius: 10px; background: #f8fafaf2; color: #334155; font: 12px/1.5 sans-serif; box-shadow: 0 2px 12px #0f172a22; pointer-events: none; }
+      #resource-progress[hidden] { display: none; }
+      #resource-progress.has-error { color: #9a3412; }
+      #resource-progress button { margin-left: 8px; cursor: pointer; pointer-events: auto; }
+    </style>
+    <script type="module" crossorigin src="./assets/main-7kA7SB62.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
+  </head>
+  <body>
+    <div id="loading-screen" role="status" aria-live="polite">
+      <div class="loading-card">
+        <span class="loading-badge">浙江树人学院 · 绍兴杨汛桥校区</span>
+        <h1 class="loading-title">树人 Online</h1>
+        <p class="loading-sub">基于校园地理数据与已核实建筑轮廓构建的三维漫游校园</p>
+        <div class="loading-bar-track" id="loading-progress" role="progressbar" aria-label="校园启动步骤" aria-valuemin="0" aria-valuemax="13" aria-valuenow="0">
+          <div class="loading-bar-fill" id="loading-bar-fill"></div>
+        </div>
+        <div class="loading-meta">
+          <span id="loading-status">正在加载…</span>
+          <span class="loading-percent" id="loading-percent">程序下载中</span>
+        </div>
+        <div class="loading-error" id="loading-error">
+          <div id="loading-error-msg"></div>
+          <button class="loading-retry-btn" id="btn-loading-retry" type="button">重新加载</button>
+        </div>
+      </div>
+    </div>
+    <div id="resource-progress" role="status" aria-live="polite" hidden>
+      <span data-resource-status></span>
+      <button id="btn-resource-retry" type="button" hidden>重新加载</button>
+    </div>
+    <div id="app">
+      <canvas id="scene-canvas"></canvas>
+      <div id="label-layer"></div>
+      <div id="hud-root"></div>
+    </div>
+    <script>
+      // The entry module itself can fail before application code runs.
+      (() => {
+        const fail = message => {
+          if (document.getElementById('loading-screen').classList.contains('hidden')) return;
+          document.getElementById('loading-error').classList.add('show');
+          document.getElementById('loading-error-msg').textContent = message;
+          document.getElementById('btn-loading-retry').onclick = () => location.reload();
+        };
+        window.addEventListener('error', event => {
+          if (event.target instanceof HTMLScriptElement) fail('应用入口加载失败，请重新加载重试。');
+        }, true);
+        setTimeout(() => fail('校园启动超时，请检查网络并重新加载重试。'), 120000);
+      })();
+    </script>
+  </body>
+</html>
